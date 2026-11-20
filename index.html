@@ -13,16 +13,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
   
   <style>
-    /* === 全域變數與亮色品牌設定 === */
+    /* === 全域變數與亮色品牌設定（依據 BNI 品牌使用指南 2020 規範） === */
     :root {
-      --bni-red:     #d12031;
-      --bni-gold:    #b67b12;
-      --text-dark:   #1a2530;
-      --text-muted:  #5a6e7f;
-      --bg-card:     #f8fafc;
-      --border-card: #e2e8f0;
-      --accent:      #d12031;
-      --accent2:     #1a2530;
+      --bni-red:      #C8102E;
+      --bni-grey:     #C8C9C7;
+      --bni-granite:  #63666A;
+      --text-dark:    #000000;
+      --text-body:    #63666A;
+      --text-muted:   #63666A;
+      --bg-card:      #F5F7F7;
+      --border-card:  #C8C9C7;
+      --accent:       #C8102E;
+      --accent2:      #63666A;
     }
 
     /* === Reveal.js 樣式覆蓋 === */
@@ -93,7 +95,7 @@
       border-radius: 30px;
       letter-spacing: 0.1em;
       margin-bottom: 30px;
-      box-shadow: 0 4px 10px rgba(209, 32, 49, 0.25);
+      box-shadow: 0 4px 10px rgba(200, 16, 46, 0.25);
     }
 
     /* 縮小 2 級 (由原本 1.9em 縮小至 1.5em) */
@@ -153,7 +155,7 @@
     .edm-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 10px 15px rgba(0,0,0,0.05);
-      border-color: rgba(209, 32, 49, 0.3);
+      border-color: rgba(200, 16, 46, 0.3);
     }
 
     .card-num {
@@ -180,8 +182,8 @@
 
     /* 截止日期通知框 */
     .deadline-box {
-      background: rgba(209, 32, 49, 0.04);
-      border: 2px dashed rgba(209, 32, 49, 0.4);
+      background: rgba(200, 16, 46, 0.04);
+      border: 2px dashed rgba(200, 16, 46, 0.4);
       border-radius: 10px;
       padding: 15px 30px;
       margin-top: 1.2em;
@@ -217,7 +219,7 @@
     }
 
     .checklist-item.accent-gold {
-      border-left-color: var(--bni-gold);
+      border-left-color: var(--bni-granite);
     }
 
     .checklist-num {
@@ -260,14 +262,14 @@
       padding: 14px 28px;
       border-radius: 30px;
       text-decoration: none !important;
-      box-shadow: 0 6px 20px rgba(209, 32, 49, 0.3);
+      box-shadow: 0 6px 20px rgba(200, 16, 46, 0.3);
       transition: all 0.3s ease;
     }
 
     .btn-register:hover {
       background: #b51726;
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(209, 32, 49, 0.4);
+      box-shadow: 0 8px 25px rgba(200, 16, 46, 0.4);
     }
 
     .footer-note {
@@ -280,7 +282,7 @@
     /* 動畫效果 */
     @keyframes pulse {
       0% { transform: scale(1); }
-      50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(209, 32, 49, 0.1); }
+      50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(200, 16, 46, 0.1); }
       100% { transform: scale(1); }
     }
   </style>
