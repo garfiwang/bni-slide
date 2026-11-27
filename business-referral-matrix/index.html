@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商務引薦野心矩陣｜AI 業績成長顧問使用說明手冊（商業通用版）</title>
+  <meta name="description" content="給業務代表、中小企業老闆與創業者的 70-20-10 口碑引薦實戰手冊。複製專屬 Prompt 貼進 ChatGPT / Gemini，3 分鐘打造穩定客源與高價值異業聯盟。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       一般商業策略手冊風格（現代商學院簡約排版系統）
+       ===================================================================== */
+    :root {
+      --accent:        #C8102E;
+      --accent-tint:   rgba(200, 16, 46, 0.07);
+      --border:        #C8C9C7;
+      --ink-muted:     #63666A;
+      --surface-soft:  #F5F7F7;
+      --surface:       #FFFFFF;
+      --ink:           #000000;
+      --font-sans:     'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+      --topbar-h:      64px;
+      --dock-h:        68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--surface-soft);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    /* === 頂部工具列 === */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .edition-tag {
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 3px 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-soft); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+    .btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .btn-dark:hover {
+      background: var(--ink-muted);
+      border-color: var(--ink-muted);
+      color: var(--surface);
+    }
+
+    /* === 頂部進度細條 === */
+    .progress-track {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0; right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 99;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* === 簡報舞台 === */
+    .deck-stage {
+      padding: calc(var(--topbar-h) + 24px) 20px calc(var(--dock-h) + 24px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.scroll-mode .deck-stage {
+      display: block;
+      padding-bottom: 64px;
+    }
+    body.scroll-mode .slide {
+      display: block !important;
+      margin: 0 auto 28px;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body.scroll-mode .dock,
+    body.scroll-mode .progress-track {
+      display: none;
+    }
+
+    /* === 單頁投影片卡片（商學院雜誌手冊感：頂部雙細線裝飾） === */
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      min-height: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--ink);
+      border-radius: 10px;
+      padding: 46px 56px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlide 0.24s ease;
+    }
+    .slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 封面幾何格紋背景（純商學院風格，完全不含商會標記） */
+    .cover-slide {
+      border-top: 6px solid var(--accent);
+      padding: 58px 64px 64px;
+      min-height: 620px;
+      background-image:
+        linear-gradient(to right, rgba(200, 201, 199, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 201, 199, 0.18) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    /* === 排版階層 === */
+    .chapter-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .chapter-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(30px, 4.1vw, 46px);
+      font-weight: 900;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    h1 .accent { color: var(--accent); }
+    h2 {
+      font-size: clamp(24px, 3vw, 33px);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: clamp(15px, 1.5vw, 18px);
+      color: var(--ink-muted);
+      font-weight: 400;
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    /* === 封面標籤與指標 === */
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .pill-dark {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+    .pill-accent {
+      background: var(--accent);
+      color: var(--surface);
+      border-color: var(--accent);
+    }
+    .cover-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .cover-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ink);
+      padding: 18px 20px;
+      border-radius: 6px;
+    }
+    .cover-stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .cover-stat-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+    .cover-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    /* === 網格與卡片 === */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .card-accent { border-top: 4px solid var(--accent); }
+    .card-muted  { border-top: 4px solid var(--ink-muted); }
+    .card-ink    { border-top: 4px solid var(--ink); }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3, .card-white h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .card p, .card li, .card-white p, .card-white li {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .clean-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: var(--accent-tint);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .callout strong { color: var(--accent); }
+
+    /* === 矩陣圖解區塊 === */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .matrix-svg-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .ratio-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bar-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .stacked-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .seg-core {
+      background: var(--border);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .seg-adj {
+      background: var(--ink-muted);
+      color: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .seg-trans {
+      background: var(--accent);
+      color: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* === 三步驟卡片 === */
+    .step-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 20px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 900;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .step-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* === Prompt 專屬複製區 === */
+    .prompt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .prompt-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 20px 22px;
+      max-height: 330px;
+      overflow-y: auto;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .copy-btn-lg {
+      font-size: 15px;
+      padding: 12px 24px;
+    }
+    .copy-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .copy-status.show { opacity: 1; }
+
+    /* === 5 大產出卡片 === */
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .output-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ink);
+      border-radius: 8px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .output-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .output-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .output-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* === 表格 === */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .data-table th {
+      background: var(--ink);
+      color: var(--surface);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-muted);
+      vertical-align: top;
+    }
+    .data-table tr:nth-child(even) td {
+      background: var(--surface-soft);
+    }
+    .data-table td strong { color: var(--ink); }
+    .tag-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .tag-inline.grey {
+      background: var(--ink-muted);
+      color: var(--surface);
+    }
+    .tag-inline.light {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    /* === 底部導覽列 === */
+    .dock {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: var(--dock-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+    .dock-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .dock-dot {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .dock-dot:hover { background: var(--surface-soft); color: var(--ink); }
+    .dock-dot.active { background: var(--ink); color: var(--surface); }
+
+    /* Toast 通知 */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--dock-h) + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .slide, .cover-slide { padding: 28px 20px 34px; min-height: auto; }
+      .grid-2, .grid-3, .matrix-layout, .cover-highlights, .output-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar { padding: 0 14px; }
+      .topbar-title { display: none; }
+      .dock { padding: 0 12px; }
+      .dock-dots { display: none; }
+    }
+
+    @media print {
+      .topbar, .progress-track, .dock, .toast { display: none !important; }
+      body { background: #FFFFFF; }
+      .deck-stage { display: block; padding: 0; }
+      .slide {
+        display: block !important;
+        border: none;
+        border-top: 3px solid #000000;
+        border-radius: 0;
+        page-break-after: always;
+        min-height: 0;
+        padding: 32px;
+      }
+      .prompt-box { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部工具列 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="edition-tag">商業實戰通用版</span>
+      <span class="topbar-title">商務引薦野心矩陣｜AI 業績成長顧問使用說明手冊</span>
+      <span class="topbar-counter" id="slideCounter">01 / 08</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="goToSlide(5)" title="直接跳至 Prompt 一鍵複製區">📋 取得 Prompt</button>
+      <button class="btn" id="modeToggleBtn" onclick="toggleViewMode()">📄 全文手冊模式</button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- 簡報主舞台 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ==================== SLIDE 1：封面 ==================== -->
+    <section class="slide cover-slide active" data-label="封面">
+      <div class="slide-inner">
+        <div class="cover-meta">
+          <span class="pill pill-accent">使用說明手冊 v1.0</span>
+          <span class="pill pill-dark">給業務代表・中小企業老闆・創業者</span>
+          <span class="pill">支援 ChatGPT &amp; Gemini</span>
+        </div>
+
+        <h1>商務<span class="accent">引薦野心矩陣</span><br>AI 業績成長顧問・使用說明手冊</h1>
+
+        <p class="subtitle">
+          把《哈佛商業評論》經典的 <strong>70-20-10 創新野心矩陣</strong>，轉化成一套零門檻的 AI 商業指令（Prompt）。
+          不用懂複雜行銷理論，只要 3 分鐘，讓你的 GPT 幫你設計出穩定老客轉介紹、黃金異業聯盟與高價值大單佈局！
+        </p>
+
+        <div class="cover-highlights">
+          <div class="cover-stat">
+            <div class="cover-stat-num">3 分鐘</div>
+            <div class="cover-stat-label">複製貼上＋回答 5 個日常問題，立刻做完客源健檢</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">70-20-10</div>
+            <div class="cover-stat-label">用投資組合思維，告別只靠運氣等客戶轉介紹</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">5 大工具</div>
+            <div class="cover-stat-label">轉介紹話術、異業合作名單、90 天大案計畫全配齊</div>
+          </div>
+        </div>
+
+        <div class="cover-cta-row">
+          <button class="btn btn-primary copy-btn-lg" onclick="goToSlide(1)">開始閱讀手冊 →</button>
+          <button class="btn btn-dark copy-btn-lg" onclick="goToSlide(5)">📋 直接跳去複製 Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2：痛點共鳴 ==================== -->
+    <section class="slide" data-label="為何使用">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 01｜手冊緣起</div>
+        <h2>廣告越來越貴、陌生開發越來越難，你的客源破口在哪？</h2>
+        <p class="subtitle">每位老闆與業務都知道「口碑轉介紹」成交率最高、成本最低，但實務上往往卡在這兩個困境：</p>
+
+        <div class="grid-2">
+          <div class="card card-muted">
+            <div class="card-kicker">困境 A｜只靠自然口碑，客源極不穩定</div>
+            <h3>有介紹就有單，沒介紹就焦慮</h3>
+            <ul class="clean-list">
+              <li>不知道怎麼開口請老客戶轉介紹，怕顯得太推銷、傷感情。</li>
+              <li>聚會自我介紹講得太籠統，朋友根本想不到要幫你介紹誰。</li>
+              <li>介紹進來的都是零星小單，忙得要死卻拉不高整體毛利。</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-kicker">困境 B｜想做大客戶，卻總在門外打轉</div>
+            <h3>單打獨鬥很難打進高資產或大企業圈</h3>
+            <ul class="clean-list">
+              <li>高價值大客戶最看重「信任背書」，靠投廣告或冷開發幾乎打不進去。</li>
+              <li>身邊其實有互補的異業朋友，卻只停留在交換名片，沒有建立長期互相導客機制。</li>
+              <li>想談跨界大案，卻缺乏明確的合作劇本與推進節奏。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>核心解法：把「口碑與人脈引薦」當成資產配置來經營！</strong><br>
+          本手冊將《哈佛商業評論》的 <strong>70-20-10 策略模型</strong>變成一組可直接使用的 AI 指令——讓你用 <strong>70% 精力</strong>穩賺今天的現金流、<strong>20% 精力</strong>靠異業盟友倍增客單價、<strong>10% 精力</strong>佈局明年爆發的大客戶。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3：核心心法 70-20-10 ==================== -->
+    <section class="slide" data-label="核心矩陣">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 02｜商業框架</div>
+        <h2>商務引薦野心矩陣：為什麼 10% 的佈局能帶來 70% 回報？</h2>
+        <p class="subtitle">源自《哈佛商業評論》（Innovation Ambition Matrix），把你的業務引薦清楚劃分為三個戰場：</p>
+
+        <div class="matrix-layout">
+          <div class="matrix-svg-wrap">
+            <svg viewBox="0 0 460 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="商務引薦野心矩陣圖">
+              <!-- 10% 變革性引薦 -->
+              <rect x="64" y="20" width="376" height="284" rx="8" fill="#C8102E" fill-opacity="0.09" stroke="#C8102E" stroke-width="2"/>
+              <!-- 20% 相鄰引薦 -->
+              <rect x="64" y="108" width="262" height="196" rx="6" fill="#63666A" fill-opacity="0.15" stroke="#63666A" stroke-width="2"/>
+              <!-- 70% 核心引薦 -->
+              <rect x="64" y="196" width="152" height="108" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+
+              <!-- 座標軸 -->
+              <line x1="64" y1="304" x2="444" y2="304" stroke="#000000" stroke-width="2.5"/>
+              <line x1="64" y1="304" x2="64" y2="14" stroke="#000000" stroke-width="2.5"/>
+              <polygon points="448,304 438,299 438,309" fill="#000000"/>
+              <polygon points="64,10 59,20 69,20" fill="#000000"/>
+
+              <!-- 三層說明 -->
+              <text x="140" y="238" text-anchor="middle" font-size="14" font-weight="900" fill="#000000">70% 核心引薦</text>
+              <text x="140" y="258" text-anchor="middle" font-size="11.5" font-weight="500" fill="#63666A">老客／熟人轉介紹</text>
+              <text x="140" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#63666A">穩健現金流・建口碑</text>
+
+              <text x="272" y="150" text-anchor="middle" font-size="14" font-weight="900" fill="#000000">20% 相鄰引薦</text>
+              <text x="272" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#63666A">異業互補聯盟</text>
+              <text x="272" y="187" text-anchor="middle" font-size="11" font-weight="500" fill="#63666A">互相導客・放大單價</text>
+
+              <text x="366" y="56" text-anchor="middle" font-size="14" font-weight="900" fill="#C8102E">10% 變革性引薦</text>
+              <text x="366" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8102E">跨界專家專案團</text>
+              <text x="366" y="93" text-anchor="middle" font-size="11" font-weight="500" fill="#63666A">拿下頂級大單</text>
+
+              <!-- X 軸 -->
+              <text x="140" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#63666A">單一商品／服務</text>
+              <text x="266" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#63666A">異業打包方案</text>
+              <text x="386" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#C8102E">跨界共創專案</text>
+              <text x="255" y="349" text-anchor="middle" font-size="12" font-weight="900" fill="#000000">橫軸：解決方案整合度 →</text>
+
+              <!-- Y 軸 -->
+              <text x="24" y="160" text-anchor="middle" font-size="12" font-weight="900" fill="#000000" transform="rotate(-90 24 160)">縱軸：客群與市場延伸度 →</text>
+              <text x="56" y="255" text-anchor="end" font-size="10.5" font-weight="700" fill="#63666A">熟客</text>
+              <text x="56" y="158" text-anchor="end" font-size="10.5" font-weight="700" fill="#63666A">上下游</text>
+              <text x="56" y="64" text-anchor="end" font-size="10.5" font-weight="700" fill="#C8102E">新市場</text>
+            </svg>
+          </div>
+
+          <div class="ratio-box">
+            <div class="card-white">
+              <div class="bar-group-title">
+                <span>⏱️ 每週時間與人脈的「精力投入」</span>
+                <span style="color:var(--ink-muted)">黃金比例</span>
+              </div>
+              <div class="stacked-bar">
+                <div class="seg-core" style="width:70%">核心 70%</div>
+                <div class="seg-adj" style="width:20%">相鄰 20%</div>
+                <div class="seg-trans" style="width:10%">10%</div>
+              </div>
+            </div>
+
+            <div class="card-white">
+              <div class="bar-group-title">
+                <span>📈 長期「超額獲利與大單回報」</span>
+                <span style="color:var(--accent)">關鍵反差！</span>
+              </div>
+              <div class="stacked-bar">
+                <div class="seg-core" style="width:10%">10%</div>
+                <div class="seg-adj" style="width:20%">相鄰 20%</div>
+                <div class="seg-trans" style="width:70%">變革性大案 70%</div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:16px 18px;">
+              <ul class="clean-list">
+                <li><strong>70% 核心</strong>：把單點剛需講清楚，讓老客與朋友輕鬆幫你牽線。</li>
+                <li><strong>20% 相鄰</strong>：找 4–5 個「服務同客群、不搶生意」的異業盟友互相導客。</li>
+                <li><strong>10% 變革</strong>：跨界合組顧問團或私密沙龍，搶攻原本拿不到的大客戶。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4：實戰範例 ==================== -->
+    <section class="slide" data-label="商業實例">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 03｜白話實例</div>
+        <h2>三個層級實際怎麼做？（以財務與風險顧問為例）</h2>
+        <p class="subtitle">先看一個完整示範，等等複製 Prompt 貼進 GPT 後，AI 會<strong>自動量身改寫成你的行業</strong>！</p>
+
+        <div class="grid-3">
+          <div class="card card-ink">
+            <div class="card-kicker">70% 核心引薦（基本盤）</div>
+            <h3>老客轉介紹・精準剛需</h3>
+            <p style="margin-bottom:10px;"><strong>對象：</strong>個人、家庭、一般中小企業</p>
+            <ul class="clean-list">
+              <li>剛買房的客戶需要房貸保障與現金流試算</li>
+              <li>新手爸媽需要家庭醫療與教育金規劃</li>
+              <li>公司剛擴編需要員工團保與雇主風險評估</li>
+            </ul>
+            <p style="margin-top:12px;font-weight:700;color:#000;">👉 成果：成交快、口碑穩，建立專業信用。</p>
+          </div>
+
+          <div class="card card-muted">
+            <div class="card-kicker" style="color:var(--ink-muted)">20% 相鄰引薦（異業聯盟）</div>
+            <h3>關鍵事件・異業互相導客</h3>
+            <p style="margin-bottom:10px;"><strong>盟友：</strong>會計師、律師、地政士、商辦房仲</p>
+            <ul class="clean-list">
+              <li>房仲或地政士遇到剛賣出高價房產的屋主 → 轉介做稅務與資金配置</li>
+              <li>會計師遇到準備交班的企業主 → 聯合律師與財顧做股權與傳承規劃</li>
+            </ul>
+            <p style="margin-top:12px;font-weight:700;color:#000;">👉 成果：信任直接轉移，客單價跳升 3–5 倍。</p>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-kicker">10% 變革性引薦（跨界共創）</div>
+            <h3>專家聯盟・高階閉門沙龍</h3>
+            <p style="margin-bottom:10px;"><strong>聯盟：</strong>財顧＋稅務＋法務＋AI 轉型＋海外地產</p>
+            <ul class="clean-list">
+              <li>合辦 15 人「企業家傳承與升級私密餐敘」</li>
+              <li>合組跨領域顧問團隊，承接大型家族企業的長期整合專案</li>
+            </ul>
+            <p style="margin-top:12px;font-weight:700;color:var(--accent);">👉 成果：從賣單品升級為企業主終身顧問。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5：3 步驟上手 ==================== -->
+    <section class="slide" data-label="3 步驟上手">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 04｜操作教學</div>
+        <h2>3 步驟啟動你的專屬 AI 商業引薦顧問</h2>
+        <p class="subtitle">完全免費使用（ChatGPT 免費版或 Gemini 皆可），照著以下步驟 3 分鐘就能拿到完整方案：</p>
+
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <h3>一鍵複製專屬 Prompt</h3>
+            <p>翻到下一頁（第 6 頁），點擊<strong>「一鍵複製完整 Prompt」</strong>按鈕，即可將完整商業顧問指令複製到剪貼簿。</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <h3>貼進 ChatGPT 或 Gemini</h3>
+            <p>打開你慣用的 ChatGPT 或 Google Gemini，開啟一個<strong>新對話</strong>，直接貼上並按送出。</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <h3>回答 AI 的 5 個日常問題</h3>
+            <p>AI 會像真人顧問一樣問你 5 題（行業、主力客群、夢幻大客戶、客單價、目前卡點），用平常講話的方式回覆即可！</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>💡 讓 AI 產出「超值顧問等級」的 3 個小技巧：</strong><br>
+          ① <strong>講清楚客單價落差</strong>（例如：一般案 3 萬、企業大案 50 萬）；② <strong>寫出真實的卡點</strong>（例如：老客戶很滿意但從不主動幫我介紹）；③ <strong>產出後繼續追問</strong>，請它幫你改寫成 LINE 文案或簡報大綱！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6：專屬 Prompt 複製區 ==================== -->
+    <section class="slide" data-label="複製 Prompt">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 05｜核心工具</div>
+        <div class="prompt-toolbar">
+          <div>
+            <h2 style="margin-bottom:4px;">商業通用版 Prompt（一鍵複製）</h2>
+            <p style="font-size:14px;color:var(--ink-muted);">完整複製下方指令，貼進 ChatGPT / Gemini，AI 會一步步引導你完成規劃。</p>
+          </div>
+          <button class="btn btn-primary copy-btn-lg" id="copyBtnTop" onclick="copyPrompt()">📋 一鍵複製完整 Prompt</button>
+        </div>
+
+        <div class="prompt-box" id="promptText">你現在是一位精通《哈佛商業評論》「創新野心矩陣（Innovation Ambition Matrix）」與「高價值口碑引薦系統」的資深商業策略顧問。
+
+你的任務是引導我，把我的事業或業務套入「商務引薦野心矩陣（70-20-10 佈局法則）」，幫助我擺脫「被動等客戶上門」或「只會靠陌生開發硬推」的困境，打造一套兼顧「穩定現金流」與「爆發性大單」的客戶引薦成長系統。
+
+【核心商業邏輯（你必須嚴格依據此架構為我規劃，並全程使用一般人聽得懂的商業白話，不要堆砌艱深術語）】
+1. 兩個分析維度：
+   - 橫軸（方案整合度）：單一標準商品/服務 → 異業打包解決方案 → 跨界共創專案/高階顧問聯盟
+   - 縱軸（客群延伸度）：現有熟客與一階人脈 → 產業上下游與二階人脈 → 全新市場/大型企業或高資產客群
+2. 三大引薦層級與 70-20-10 精力配置：
+   - 【70% 核心引薦（穩健現金流）】：透過現有客戶與身邊人脈，精準對接有明確需求的單一客戶。重點是讓別人「一聽就懂你幫誰解決什麼痛點」，穩定累積口碑、信任感與成交率。
+   - 【20% 相鄰引薦（業績放大器）】：找到「服務同一群客戶、但彼此沒有競爭關係」的異業互補夥伴（例如裝潢與房仲、會計師與法律顧問），鎖定客戶的「關鍵事件節點」互相導客或推出聯合方案，把原本的單筆生意放大成整包合作，大幅拉高客單價。
+   - 【10% 變革性引薦（長期護城河與大案佈局）】：串聯多位不同領域的頂尖專家，共同舉辦高端私密沙龍、成立聯合專案團隊或開發全新商業模式，切入原本單打獨鬥絕對拿不到的大企業標案或頂級客群。這 10% 的佈局雖然週期較長，但往往貢獻長期 70% 以上的超額獲利。
+3. 差異化衡量指標：三個層級絕不能用同一套標準評估（核心看轉介紹頻率與成交率；相鄰看異業互相導客次數與客單價提升；變革看關鍵人脈建立與專案推進里程碑，不急於看短期成交）。
+
+【互動引導流程（請嚴格遵守，先提問、等我回答後再產出方案）】
+第一步：請先簡短親切地向我打招呼，用兩句白話說明這個「70-20-10 引薦佈局法」能幫我解決什麼問題，然後一次提出以下 5 個問題請我回答：
+1. 你目前從事什麼行業？最核心的產品或服務是什麼？
+2. 你現在最常服務的「主力客群」是誰？你最想開發、但目前較難切入的「夢幻大客戶」又是誰？
+3. 你目前的客單價大概落在哪個區間？（一般小單 vs. 高價大單）
+4. 你現在的客戶主要怎麼來的？（例如：老客戶介紹、陌生開發、投廣告、社群經營、朋友轉介紹等）
+5. 你目前在拓展客戶或請別人幫忙轉介紹時，遇到最大的卡點是什麼？（例如：不知怎麼開口請人介紹、客單價拉不高、都只有零星小單、缺乏穩定的異業夥伴等）
+
+第二步：等我回覆完這 5 個問題後，請先給我一份精準的「現況健檢診斷」（指出我目前業務開發過度集中在矩陣哪一塊、隱藏的成長盲點在哪裡），接著為我量身產出以下 5 項明天就能執行的實戰內容：
+
+1. **我的專屬《商務引薦 70-20-10 成長藍圖表》**
+   - 用清晰表格列出我的 70% 核心、20% 相鄰、10% 變革性佈局的「目標對象、最佳切入場景、溝通關鍵字、衡量指標（KPI）」。
+2. **讓朋友與老客戶「一看就能幫你介紹」的 2 套實用話術**
+   - 話術 A（日常自我介紹／30 秒電梯簡報版）：鎖定一個具體痛點，讓人在商務場合、聚會或社群一聽就能聯想到身邊有需要的人。
+   - 話術 B（請老客戶或朋友轉介紹的 LINE／口語邀請版）：不尷尬、不強迫推銷，自然引導對方想到適合的人選並幫你牽線。
+3. **我的「黃金異業盟友清單」（必找的 4–5 個互補行業）**
+   - 列出最適合與我互相導客的 4–5 種行業（服務同一群人但不搶生意）。
+   - 針對每一個行業，寫出「怎麼先幫對方創造價值、互利共贏」的初次合作破冰提案。
+4. **10% 高價值大案的「90 天落地孵化計畫」**
+   - 為我的行業設計一個具體可行的跨界合作構想（例如：聯合小型閉門講座、企業整合顧問包、跨界聯名體驗活動等）。
+   - 拆解第 1 個月、第 2 個月、第 3 個月該做的關鍵里程碑，讓我知道怎麼一步步推進而不浪費時間。
+5. **跟潛在異業夥伴喝咖啡／初次拜訪時，必問的 3 個高段位提問**
+   - 幫我在 30 分鐘的聊天裡，快速判斷對方值不值得合作，並自然談出雙贏的導客機制。
+
+全程請使用繁體中文，語氣務實、像一位真正懂生意的商業顧問，避免空泛理論或雞湯，所有內容都要讓我在下週直接用得上。現在請執行第一步！</div>
+
+        <div class="prompt-actions">
+          <button class="btn btn-primary" onclick="copyPrompt()">📋 複製指令</button>
+          <a class="btn btn-dark" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT ↗</a>
+          <a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">開啟 Google Gemini ↗</a>
+          <span class="copy-status" id="copyStatus">✅ 已複製！請到 ChatGPT 或 Gemini 貼上送出</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7：5 大實戰工具 ==================== -->
+    <section class="slide" data-label="5 大產出">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 06｜產出導覽</div>
+        <h2>回答完 5 個問題，AI 會立刻交付這 5 套商業實戰工具</h2>
+        <p class="subtitle">不給你空泛雞湯——每一項產出都針對你的行業量身撰寫，明天拜訪客戶或跟夥伴喝咖啡立刻能用：</p>
+
+        <div class="output-grid">
+          <div class="output-card">
+            <div class="output-num">01</div>
+            <h4>70-20-10 業績藍圖表</h4>
+            <p>盤點你的客源結構盲點，列出三個層級的目標對象、切入場景與對應 KPI。</p>
+          </div>
+
+          <div class="output-card">
+            <div class="output-num">02</div>
+            <h4>2 套高成交轉介紹話術</h4>
+            <p>30 秒商務自我介紹＋不尷尬的 LINE 老客轉介紹邀請文案，直接複製就能發。</p>
+          </div>
+
+          <div class="output-card">
+            <div class="output-num">03</div>
+            <h4>黃金異業盟友清單</h4>
+            <p>點名 4–5 個最能與你互相導客的互補行業，附上「先幫對方賺錢」的雙贏破冰提案。</p>
+          </div>
+
+          <div class="output-card">
+            <div class="output-num">04</div>
+            <h4>90 天大案孵化計畫</h4>
+            <p>量身設計跨界沙龍、企業整合包或聯名合作，拆解 3 個月的具體執行里程碑。</p>
+          </div>
+
+          <div class="output-card">
+            <div class="output-num">05</div>
+            <h4>喝咖啡必問 3 個提問</h4>
+            <p>在 30 分鐘初次交流中，精準篩選出值得深交的異業夥伴，自然談成導客合作。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>🔥 進階追問範例：</strong>拿到方案後，你可以繼續對 AI 說：「<em>幫我把『給老客戶的轉介紹 LINE 文案』改寫成更輕鬆口語、適合發給熟識 3 年以上老闆的版本</em>」，3 秒就能再微調到位！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8：KPI 檢核與日常節奏 ==================== -->
+    <section class="slide" data-label="KPI 與落地">
+      <div class="slide-inner">
+        <div class="chapter-eyebrow">CHAPTER 07｜管理檢核與落地節奏</div>
+        <h2>用對指標，才不會用短期業績壓力殺死大客戶機會</h2>
+        <p class="subtitle">三個層級的回報週期完全不同，建議業務主管與企業主照下表建立輕量追蹤節奏：</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%">引薦層級</th>
+              <th style="width:14%">精力配置</th>
+              <th style="width:36%">應該看什麼 KPI？</th>
+              <th style="width:32%">建議檢視節奏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-inline light">核心引薦</span></td>
+              <td><strong>70%</strong></td>
+              <td>每月老客轉介紹件數、口碑成交率、客戶滿意回訪數</td>
+              <td><strong>每週 15 分鐘</strong>（維護老客關係與剛需成交）</td>
+            </tr>
+            <tr>
+              <td><span class="tag-inline grey">相鄰引薦</span></td>
+              <td><strong>20%</strong></td>
+              <td>固定互動的異業盟友數、互相導客次數、平均客單價提升幅度</td>
+              <td><strong>每月一次</strong>（約 2 位互補夥伴喝咖啡深聊）</td>
+            </tr>
+            <tr>
+              <td><span class="tag-inline">變革性引薦</span></td>
+              <td><strong>10%</strong></td>
+              <td>關鍵跨界專家連結數、聯合活動／專案推進進度（不急看當月結單）</td>
+              <td><strong>每季一次</strong>（以 90 天為單位檢視里程碑）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card-white">
+            <h3 style="font-size:16px;margin-bottom:6px;">🏢 團隊主管／企業主推薦用法</h3>
+            <p>可將這份手冊網址分享給公司業務團隊，請每位業務在週會前花 3 分鐘用 AI 跑出自己的《70-20-10 成長藍圖》，週會直接討論「本週要拜訪哪 2 個異業盟友」，立刻把理論變業績！</p>
+          </div>
+          <div class="card-white" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;">
+            <h3 style="font-size:16px;margin-bottom:2px;">準備好了嗎？現在就花 3 分鐘跑出你的藍圖！</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-primary" onclick="copyPrompt()">📋 一鍵複製 Prompt</button>
+              <button class="btn" onclick="goToSlide(0)">↺ 回到封面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部翻頁導覽列 -->
+  <nav class="dock" aria-label="投影片導覽">
+    <button class="btn" id="prevBtn" onclick="prevSlide()">← 上一頁</button>
+    <div class="dock-dots" id="dockDots"></div>
+    <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">下一頁 →</button>
+  </nav>
+
+  <!-- 通知氣泡 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counterEl = document.getElementById('slideCounter');
+    const progressEl = document.getElementById('progressFill');
+    const dockDotsEl = document.getElementById('dockDots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const modeToggleBtn = document.getElementById('modeToggleBtn');
+    const toastEl = document.getElementById('toast');
+
+    let currentIndex = 0;
+    let isScrollMode = false;
+
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'dock-dot';
+      btn.textContent = `${idx + 1}. ${slide.dataset.label || ''}`;
+      btn.onclick = () => goToSlide(idx);
+      dockDotsEl.appendChild(btn);
+    });
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function updateUI() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+      Array.from(dockDotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+      counterEl.textContent = `${pad2(currentIndex + 1)} / ${pad2(slides.length)}`;
+      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = currentIndex === 0;
+      prevBtn.style.opacity = currentIndex === 0 ? '0.45' : '1';
+      nextBtn.textContent = currentIndex === slides.length - 1 ? '回到首頁 ↺' : '下一頁 →';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSlide(idx) {
+      if (isScrollMode) {
+        slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
+      updateUI();
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) { currentIndex--; updateUI(); }
+    }
+
+    function nextSlide() {
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+      } else {
+        currentIndex = 0;
+      }
+      updateUI();
+    }
+
+    function toggleViewMode() {
+      isScrollMode = !isScrollMode;
+      document.body.classList.toggle('scroll-mode', isScrollMode);
+      modeToggleBtn.textContent = isScrollMode ? '🎞️ 簡報翻頁模式' : '📄 全文手冊模式';
+      if (!isScrollMode) updateUI();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyPrompt() {
+      const text = document.getElementById('promptText').textContent.trim();
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {
+          copied = fallbackCopy(text);
+        }
+      } else {
+        copied = fallbackCopy(text);
+      }
+
+      const statusEl = document.getElementById('copyStatus');
+      const topBtn = document.getElementById('copyBtnTop');
+      if (copied) {
+        statusEl.classList.add('show');
+        topBtn.textContent = '✅ 已複製完整 Prompt！';
+        showToast('✅ 已複製！現在開啟 ChatGPT 或 Gemini 貼上送出即可');
+        setTimeout(() => {
+          topBtn.textContent = '📋 一鍵複製完整 Prompt';
+          statusEl.classList.remove('show');
+        }, 3500);
+      } else {
+        showToast('請長按上方指令區塊手動選取複製');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (isScrollMode) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+      else if (e.key === 'Home') goToSlide(0);
+      else if (e.key === 'End') goToSlide(slides.length - 1);
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.prompt-box')) { touchStartX = 0; return; }
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isScrollMode || !touchStartX) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentIndex < slides.length - 1) nextSlide();
+        else if (dx > 0 && currentIndex > 0) prevSlide();
+      }
+    }, { passive: true });
+
+    updateUI();
+  </script>
+</body>
+</html>

@@ -3,6 +3,13 @@
 > 任何 Agent、任何電腦接手前**必讀**；收工時**必更新**。本檔只放交接必需的精簡資訊，詳細脈絡放 Obsidian（若有 L3）。
 
 ## ⏯️ 目前做到哪
+**2026-11-27 新增兩份互動式 HTML 使用說明手冊簡報並發布至 GitHub Pages**：
+1. **BNI 會員專屬版**：`bni-referral-matrix/index.html`（網址：`https://garfiwang.github.io/bni-slide/bni-referral-matrix/`）
+   - 依據《BNI 品牌使用指南 2020》六色規範與 `scripts/super_graphic.py` 官方超級圖形 SVG 製作。
+   - 以使用說明手冊方式呈現「BNI 引薦野心矩陣（70-20-10）」，內建保險／家族辦公室／財管標竿範例、一鍵複製 Prompt、簡報翻頁／全文手冊模式切換。
+2. **一般商業通用版**：`business-referral-matrix/index.html`（網址：`https://garfiwang.github.io/bni-slide/business-referral-matrix/`）
+   - 專為非 BNI 讀者（業務代表、中小企業老闆、創業者）設計，完全去除 BNI 專有術語與品牌標記，改採商學院策略手冊排版與一般商業口碑引薦語言，同樣支援一鍵複製 Prompt 與雙閱讀模式。
+
 **2026-11-15 全面升級：BNI 官方品牌視覺規範 2020 版正式就位，舊紀錄全數清空**：
 1. **全面廢除過去舊紀錄**：過去所有非官方紀錄、自訂色票（如 `#d12031`、金色 `#b67b12`、炭灰深藍 `#1a2530` 等）與舊技能（`make-bni-slide`）已徹底刪除廢止。
 2. **導入最新官方外掛**：已解壓並安裝使用者提供之最新權威外掛 `bni-brand-visual`（依據《BNI 品牌使用指南 2020》繁體中文版）。
@@ -36,11 +43,10 @@
 - 商標安全區域 $a$ 內嚴禁壓上任何文字、人臉或裝飾線條。
 
 ## 🕐 最後更新
-- 時間：2026-11-20 11:53
+- 時間：2026-11-27 22:32
 - 更新者：Antigravity @ Mac
 - 更新內容：
-  1. 徹底刪除過去非官方 BNI 簡報紀錄與舊版技能 `make-bni-slide`。
-  2. 部署最新 BNI 2020 設計規範外掛 `bni-brand-visual`（核心、大尺寸輸出、會員物料三大模組）。
-  3. 更新專案藍圖 `AGENTS.md`、交接檔 `handoff.md`、網頁簡報 `index.html`，同步引入 `scripts/super_graphic.py`。
-  4. L3 狀態：本次在無 Obsidian 環境收工，L3 筆記未更新，待高層級環境補登。
+  1. 結合《哈佛商業評論》創新野心矩陣（70-20-10）與 BNI 引薦系統，設計「BNI 會員專屬版」與「一般商業通用版」兩套互動引導 Prompt。
+  2. 新增兩份獨立互動式 HTML 使用說明手冊簡報：`bni-referral-matrix/index.html` 與 `business-referral-matrix/index.html`（支援手機滑動翻頁、全文手冊模式與一鍵複製 Prompt）。
+  3. 推送至 GitHub `main` 分支並發布至兩個獨立 GitHub Pages 網址。
 - Git push：✅ 已推
